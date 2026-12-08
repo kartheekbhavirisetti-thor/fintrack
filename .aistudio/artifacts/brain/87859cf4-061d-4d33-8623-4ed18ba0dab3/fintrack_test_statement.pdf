@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2797 >>
+stream
+q 0.94 0.98 0.96 rg 40 745 515 58 re f Q
+0.04 0.36 0.24 rg
+BT /F2 18 Tf 1 0 0 1 52 780 Tm (DEMO BANK) Tj ET
+0.20 0.25 0.28 rg
+BT /F1 10 Tf 1 0 0 1 52 760 Tm (Account Statement \(Synthetic Test Document\)) Tj ET
+BT /F2 11 Tf 1 0 0 1 435 780 Tm (Currency: INR) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 435 762 Tm (Period: Dec 2026) Tj ET
+0.10 0.12 0.14 rg
+BT /F2 10.5 Tf 1 0 0 1 50 718 Tm (Account Holder: Test User) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 50 702 Tm (Account Number: DEMO-0000-0001 \(Fictional\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 340 718 Tm (Branch: Demo Central Branch) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 340 702 Tm (Opening Balance: 10000.00 INR) Tj ET
+q 1 w 0.80 0.84 0.86 RG 40 686 m 555 686 l S Q
+q 0.95 0.96 0.97 rg 40 654 515 24 re f Q
+0.10 0.12 0.14 rg
+BT /F2 10 Tf 1 0 0 1 50 662 Tm (Date) Tj ET
+BT /F2 10 Tf 1 0 0 1 145 662 Tm (Description) Tj ET
+BT /F2 10 Tf 1 0 0 1 340 662 Tm (Debit) Tj ET
+BT /F2 10 Tf 1 0 0 1 418 662 Tm (Credit) Tj ET
+BT /F2 10 Tf 1 0 0 1 495 662 Tm (Balance) Tj ET
+q 0.8 w 0.80 0.84 0.86 RG 40 654 m 555 654 l S Q
+0.12 0.14 0.16 rg
+BT /F1 10 Tf 1 0 0 1 50 632 Tm (01/12/2026) Tj ET
+BT /F1 10 Tf 1 0 0 1 145 632 Tm (Salary Credit) Tj ET
+BT /F1 10 Tf 1 0 0 1 340 632 Tm (-) Tj ET
+BT /F1 10 Tf 1 0 0 1 418 632 Tm (25000.00) Tj ET
+BT /F1 10 Tf 1 0 0 1 495 632 Tm (35000.00) Tj ET
+q 0.5 w 0.80 0.84 0.86 RG 40 623 m 555 623 l S Q
+0.12 0.14 0.16 rg
+BT /F1 10 Tf 1 0 0 1 50 606 Tm (02/12/2026) Tj ET
+BT /F1 10 Tf 1 0 0 1 145 606 Tm (Grocery Shopping) Tj ET
+BT /F1 10 Tf 1 0 0 1 340 606 Tm (1500.00) Tj ET
+BT /F1 10 Tf 1 0 0 1 418 606 Tm (-) Tj ET
+BT /F1 10 Tf 1 0 0 1 495 606 Tm (33500.00) Tj ET
+q 0.5 w 0.80 0.84 0.86 RG 40 597 m 555 597 l S Q
+0.12 0.14 0.16 rg
+BT /F1 10 Tf 1 0 0 1 50 580 Tm (03/12/2026) Tj ET
+BT /F1 10 Tf 1 0 0 1 145 580 Tm (Electricity Bill) Tj ET
+BT /F1 10 Tf 1 0 0 1 340 580 Tm (1200.00) Tj ET
+BT /F1 10 Tf 1 0 0 1 418 580 Tm (-) Tj ET
+BT /F1 10 Tf 1 0 0 1 495 580 Tm (32300.00) Tj ET
+q 0.5 w 0.80 0.84 0.86 RG 40 571 m 555 571 l S Q
+0.12 0.14 0.16 rg
+BT /F1 10 Tf 1 0 0 1 50 554 Tm (04/12/2026) Tj ET
+BT /F1 10 Tf 1 0 0 1 145 554 Tm (Freelance Payment) Tj ET
+BT /F1 10 Tf 1 0 0 1 340 554 Tm (-) Tj ET
+BT /F1 10 Tf 1 0 0 1 418 554 Tm (5000.00) Tj ET
+BT /F1 10 Tf 1 0 0 1 495 554 Tm (37300.00) Tj ET
+q 0.5 w 0.80 0.84 0.86 RG 40 545 m 555 545 l S Q
+0.12 0.14 0.16 rg
+BT /F1 10 Tf 1 0 0 1 50 528 Tm (05/12/2026) Tj ET
+BT /F1 10 Tf 1 0 0 1 145 528 Tm (Restaurant Payment) Tj ET
+BT /F1 10 Tf 1 0 0 1 340 528 Tm (800.00) Tj ET
+BT /F1 10 Tf 1 0 0 1 418 528 Tm (-) Tj ET
+BT /F1 10 Tf 1 0 0 1 495 528 Tm (36500.00) Tj ET
+q 0.5 w 0.80 0.84 0.86 RG 40 519 m 555 519 l S Q
+0.30 0.35 0.38 rg
+BT /F2 10 Tf 1 0 0 1 50 488 Tm (Closing Balance: 36500.00 INR) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 50 56 Tm (This is a computer generated synthetic test statement for Demo Bank. Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3244
+%%EOF
