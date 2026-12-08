@@ -35,8 +35,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-with:
-  packages: 'platform-tools'
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK Platform 36 and Build Tools
         run: |
