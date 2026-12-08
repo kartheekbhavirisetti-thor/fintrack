@@ -16,6 +16,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider, useAuth } from "../components/auth-provider";
+import { CapacitorNativeBridge } from "../components/capacitor-bridge";
 import { AppShell } from "../components/layout/app-shell";
 import { LogoMark } from "../components/layout/logo";
 import { AppProviders } from "../components/providers";
@@ -83,6 +84,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const IS_CAPACITOR_SPA = typeof __CAPACITOR_SPA__ !== "undefined" && __CAPACITOR_SPA__ === true;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     // Each content route sets its own head(). Never add og:image or twitter:image here:
@@ -118,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
   }),
-  shellComponent: RootShell,
+  ...(IS_CAPACITOR_SPA ? {} : { shellComponent: RootShell }),
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
@@ -143,7 +146,7 @@ function AuthLoadingScreen({ label = "Checking your session..." }: { label?: str
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-svh flex-col items-center justify-center gap-4 bg-surface px-4"
+      className="flex min-h-svh flex-col items-center justify-center gap-4 bg-surface px-4 pt-safe pb-safe"
     >
       <div className="flex items-center gap-2.5">
         <LogoMark />
@@ -223,6 +226,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <AppProviders>
+          <CapacitorNativeBridge />
           {/* Required: nested routes render here inside AuthRouteGate. */}
           <AuthRouteGate />
           <Toaster position="top-right" />

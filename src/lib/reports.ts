@@ -1,6 +1,7 @@
 import { addMonths, format, parseISO, startOfMonth } from "date-fns";
 import Papa from "papaparse";
 
+import { exportCsvNatively, isNativePlatform } from "@/lib/capacitor";
 import {
   filterByCurrency,
   filterByRange,
@@ -333,7 +334,7 @@ export function buildReportFilename(currency: CurrencyCode, range: DateRange): s
   return `fintrack-report-${currency}-${start}-to-${end}.csv`;
 }
 
-/** Triggers a client-side CSV download for the provided financial report. */
+/** Triggers a client-side CSV download for the provided financial report in web browsers. */
 export function downloadReportCsv(report: FinancialReport): void {
   const csv = buildReportCsv(report);
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -349,4 +350,35 @@ export function downloadReportCsv(report: FinancialReport): void {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   }
+}
+
+export interface ExportReportCsvResult {
+  filename: string;
+  mode: "web" | "native";
+  cancelled: boolean;
+}
+
+/**
+ * Exports a financial report CSV using the native Android cache + Share sheet inside Capacitor,
+ * and falls back to the standard browser blob download on web.
+ */
+export async function exportReportCsv(report: FinancialReport): Promise<ExportReportCsvResult> {
+  const filename = buildReportFilename(report.currency, report.range);
+
+  if (isNativePlatform()) {
+    const csv = buildReportCsv(report);
+    const outcome = await exportCsvNatively(filename, csv);
+    return {
+      filename,
+      mode: "native",
+      cancelled: outcome === "cancelled",
+    };
+  }
+
+  downloadReportCsv(report);
+  return {
+    filename,
+    mode: "web",
+    cancelled: false,
+  };
 }

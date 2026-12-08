@@ -22,7 +22,7 @@ export function AuthLayout({
   footer: ReactNode;
 }) {
   return (
-    <div className="grid min-h-svh bg-background lg:grid-cols-2">
+    <div className="grid min-h-svh bg-background pt-safe pb-safe lg:grid-cols-2">
       <div className="flex flex-col px-6 py-8 sm:px-10">
         <Link to="/" aria-label="FinTrack home" className="w-fit">
           <Logo />

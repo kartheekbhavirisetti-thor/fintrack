@@ -17,6 +17,14 @@ import {
 export const PRIMARY_EXTENSION = ".pdf" as const;
 export const OPTIONAL_EXTENSIONS = [".csv", ".xlsx", ".xls"] as const;
 export const ACCEPTED_EXTENSIONS = [PRIMARY_EXTENSION, ...OPTIONAL_EXTENSIONS] as const;
+export const ACCEPTED_MIME_TYPES = [
+  "application/pdf",
+  "text/csv",
+  "application/csv",
+  "text/comma-separated-values",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.ms-excel",
+] as const;
 export const MAX_STATEMENT_FILE_BYTES = 10 * 1024 * 1024; // 10 MB (matches DB & Storage limit)
 
 export type StatementFileFormat = "pdf" | "csv" | "xlsx" | "xls";

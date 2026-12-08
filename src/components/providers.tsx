@@ -38,6 +38,7 @@ import {
   goalsQueryKeys,
   updateUserGoal,
 } from "@/lib/goals";
+import { syncNativeStatusBar } from "@/lib/capacitor";
 import { isThemePreference } from "@/lib/profile";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import {
@@ -173,6 +174,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     const apply = () => {
       const dark = theme === "dark" || (theme === "system" && media.matches);
       document.documentElement.classList.toggle("dark", dark);
+      void syncNativeStatusBar(dark);
     };
     apply();
     media.addEventListener("change", apply);

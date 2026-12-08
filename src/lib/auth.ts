@@ -1,6 +1,7 @@
 import type { User } from "@supabase/supabase-js";
 import { z } from "zod";
 
+import { isNativePlatform, NATIVE_AUTH_CALLBACK_URL } from "@/lib/capacitor";
 import type { ProfileRow } from "@/lib/database.types";
 import { AUTH_PATHS } from "@/lib/navigation";
 
@@ -142,11 +143,19 @@ export function getAuthRedirectOrigin(options?: {
   return parseHttpOrigin(envUrl);
 }
 
-/** Builds the full dynamic callback URL (`{origin}/auth/callback`) for Supabase email links. */
+/**
+ * Builds the full dynamic callback URL for Supabase email links.
+ * Uses `fintrack://auth/callback` on native Capacitor Android/iOS and `{origin}/auth/callback` on web.
+ */
 export function buildAuthCallbackUrl(options?: {
   windowOrigin?: string | undefined;
   configuredAppUrl?: string | undefined;
+  isNative?: boolean | undefined;
 }): string | undefined {
+  const native = options && "isNative" in options ? Boolean(options.isNative) : isNativePlatform();
+  if (native) {
+    return NATIVE_AUTH_CALLBACK_URL;
+  }
   const origin = getAuthRedirectOrigin(options);
   return origin ? `${origin}${AUTH_CALLBACK_PATH}` : undefined;
 }
@@ -157,6 +166,17 @@ export interface AuthCallbackParams {
   type: EmailOtpType | null;
   hasImplicitTokens: boolean;
   errorMessage: string | null;
+}
+
+/** Extracts access_token and refresh_token from a URL hash fragment if both are present. */
+export function extractImplicitSessionTokens(
+  hash: string,
+): { accessToken: string; refreshToken: string } | null {
+  const hashParams = new URLSearchParams(hash.startsWith("#") ? hash.slice(1) : hash);
+  const accessToken = hashParams.get("access_token")?.trim() ?? "";
+  const refreshToken = hashParams.get("refresh_token")?.trim() ?? "";
+  if (!accessToken || !refreshToken) return null;
+  return { accessToken, refreshToken };
 }
 
 /** Extracts verification parameters and errors from both URL search and hash fragments. */

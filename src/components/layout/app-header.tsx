@@ -53,7 +53,7 @@ export function AppHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur-sm sm:px-6">
+    <header className="sticky top-0 z-20 flex min-h-[calc(4rem+var(--safe-top))] shrink-0 items-center gap-3 border-b bg-background/95 px-4 pt-safe backdrop-blur-sm sm:px-6">
       <SidebarTrigger className="-ml-1 text-muted-foreground" />
 
       <div className="min-w-0 flex-1">

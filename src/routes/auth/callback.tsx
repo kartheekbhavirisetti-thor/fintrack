@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -6,7 +6,12 @@ import { toast } from "sonner";
 import { useAuth } from "@/components/auth-provider";
 import { AuthLayout } from "@/components/layout/auth-layout";
 import { Button } from "@/components/ui/button";
-import { AUTH_CALLBACK_PATH, formatAuthError, parseAuthCallbackParams } from "@/lib/auth";
+import {
+  AUTH_CALLBACK_PATH,
+  extractImplicitSessionTokens,
+  formatAuthError,
+  parseAuthCallbackParams,
+} from "@/lib/auth";
 import { pageHead } from "@/lib/seo";
 import { supabase, supabaseConfigError } from "@/lib/supabase";
 
@@ -21,15 +26,30 @@ type CallbackStatus = "verifying" | "verified" | "error";
 function AuthCallbackPage() {
   const navigate = useNavigate();
   const { refreshProfile } = useAuth();
-  const handledRef = useRef(false);
+  const { searchStr, hashStr } = useRouterState({
+    select: (state) => ({
+      searchStr: state.location.searchStr,
+      hashStr: state.location.hash,
+    }),
+  });
+  const handledKeyRef = useRef<string | null>(null);
   const [status, setStatus] = useState<CallbackStatus>("verifying");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (handledRef.current) return;
-    handledRef.current = true;
+    const rawSearch = searchStr || window.location.search;
+    const rawHash = hashStr
+      ? hashStr.startsWith("#")
+        ? hashStr
+        : `#${hashStr}`
+      : window.location.hash;
+    const invocationKey = `${rawSearch}|${rawHash}`;
+    if (handledKeyRef.current === invocationKey) return;
+    handledKeyRef.current = invocationKey;
 
     let active = true;
+    setStatus("verifying");
+    setErrorMessage(null);
 
     const completeVerification = async () => {
       const client = supabase;
@@ -42,7 +62,8 @@ function AuthCallbackPage() {
         return;
       }
 
-      const params = parseAuthCallbackParams(window.location.search, window.location.hash);
+      const params = parseAuthCallbackParams(rawSearch, rawHash);
+      const implicitTokens = extractImplicitSessionTokens(rawHash);
 
       // Remove one-time auth codes or tokens from the address bar after capturing them.
       if (window.location.search || window.location.hash) {
@@ -81,6 +102,16 @@ function AuthCallbackPage() {
             throw verified.error;
           }
           activeSession = verified.data.session;
+        } else if (!activeSession && implicitTokens) {
+          // Warm-launch native deep links deliver #access_token & #refresh_token after SDK init.
+          const hydrated = await client.auth.setSession({
+            access_token: implicitTokens.accessToken,
+            refresh_token: implicitTokens.refreshToken,
+          });
+          if (hydrated.error) {
+            throw hydrated.error;
+          }
+          activeSession = hydrated.data.session;
         } else if (!activeSession && params.hasImplicitTokens) {
           // Allow a brief window for hash-based session hydration if still settling.
           activeSession = await new Promise((resolve) => {
@@ -106,8 +137,12 @@ function AuthCallbackPage() {
         if (activeSession) {
           await refreshProfile();
           if (!active) return;
-          toast.success("Email verified. Welcome to FinTrack!");
-          void navigate({ to: "/", replace: true });
+          toast.success(
+            params.type === "recovery"
+              ? "Recovery link verified. You can update your password in Settings."
+              : "Email verified. Welcome to FinTrack!",
+          );
+          void navigate({ to: params.type === "recovery" ? "/settings" : "/", replace: true });
           return;
         }
 
@@ -133,7 +168,7 @@ function AuthCallbackPage() {
     return () => {
       active = false;
     };
-  }, [navigate, refreshProfile]);
+  }, [hashStr, navigate, refreshProfile, searchStr]);
 
   return (
     <AuthLayout

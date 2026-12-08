@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Download,
   FileSpreadsheet,
+  Loader2,
   Percent,
   PieChart as PieChartIcon,
   Plus,
@@ -53,12 +54,7 @@ import {
   type DateRange,
   type RangeId,
 } from "@/lib/finance";
-import {
-  buildFinancialReport,
-  buildReportFilename,
-  downloadReportCsv,
-  monthlyRowsToSeries,
-} from "@/lib/reports";
+import { buildFinancialReport, exportReportCsv, monthlyRowsToSeries } from "@/lib/reports";
 import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -98,6 +94,8 @@ function ReportsPage() {
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [exportMessage, setExportMessage] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const currencies = useMemo(
     () => getTransactionCurrencies(transactions, preferredCurrency),
@@ -140,11 +138,25 @@ function ReportsPage() {
   const isEmptyAccount = !isLoading && !error && transactions.length === 0;
   const canExport = !isLoading && !error && report.hasActivity;
 
-  function handleExportCsv() {
-    if (!canExport) return;
-    downloadReportCsv(report);
-    const filename = buildReportFilename(report.currency, report.range);
-    setExportMessage(`Exported ${filename} (${report.currency}).`);
+  async function handleExportCsv() {
+    if (!canExport || exporting) return;
+    setExportError(null);
+    setExportMessage(null);
+    setExporting(true);
+    try {
+      const result = await exportReportCsv(report);
+      if (!result.cancelled) {
+        setExportMessage(`Exported ${result.filename} (${report.currency}).`);
+      }
+    } catch (exportErr) {
+      setExportError(
+        exportErr instanceof Error && exportErr.message
+          ? exportErr.message
+          : "Could not export the CSV report. Please try again.",
+      );
+    } finally {
+      setExporting(false);
+    }
   }
 
   return (
@@ -160,18 +172,24 @@ function ReportsPage() {
               onChange={(next) => {
                 setSelectedCurrency(next);
                 setExportMessage(null);
+                setExportError(null);
               }}
             />
             <DateRangeSelector
               value={range}
               onChange={(next) => {
                 setExportMessage(null);
+                setExportError(null);
                 void navigate({ to: ".", search: { range: next }, replace: true });
               }}
             />
-            <Button type="button" onClick={handleExportCsv} disabled={!canExport}>
-              <Download />
-              Export CSV
+            <Button
+              type="button"
+              onClick={() => void handleExportCsv()}
+              disabled={!canExport || exporting}
+            >
+              {exporting ? <Loader2 className="animate-spin" /> : <Download />}
+              {exporting ? "Exporting..." : "Export CSV"}
             </Button>
           </div>
         }
@@ -258,6 +276,28 @@ function ReportsPage() {
             size="sm"
             onClick={() => setExportMessage(null)}
             aria-label="Dismiss export notice"
+            className="h-7 px-2"
+          >
+            <X className="size-3.5" />
+          </Button>
+        </div>
+      )}
+
+      {exportError && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 rounded-md border border-destructive/30 bg-destructive/10 px-4 py-2.5 text-sm text-destructive"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle className="size-4 shrink-0" />
+            <p>{exportError}</p>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setExportError(null)}
+            aria-label="Dismiss export error"
             className="h-7 px-2"
           >
             <X className="size-3.5" />

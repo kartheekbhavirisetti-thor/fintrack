@@ -4,6 +4,7 @@ import { useRef, useState, type DragEvent } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ACCEPTED_EXTENSIONS,
+  ACCEPTED_MIME_TYPES,
   detectStatementFormat,
   validateStatementFile,
 } from "@/lib/statement-parser";
@@ -88,7 +89,7 @@ export function FileUploadArea({
         <input
           ref={inputRef}
           type="file"
-          accept={[...ACCEPTED_EXTENSIONS, "application/pdf"].join(",")}
+          accept={[...ACCEPTED_EXTENSIONS, ...ACCEPTED_MIME_TYPES].join(",")}
           className="sr-only"
           aria-label="Choose a bank statement file"
           disabled={parsing}

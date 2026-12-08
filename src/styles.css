@@ -87,6 +87,10 @@
  * charcoal #1E293B text, slate #64748B secondary text, #E5E7EB borders.
  */
 :root {
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
   --radius: 0.5rem;
   --card-shadow: 0 1px 2px 0 oklch(0.279 0.041 260.031 / 0.05);
   --elevated-shadow:
@@ -208,4 +212,12 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
 }
