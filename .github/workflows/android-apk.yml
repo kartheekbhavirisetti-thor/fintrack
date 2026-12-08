@@ -1,3 +1,4 @@
+
 name: Build FinTrack Android APK
 
 on:
@@ -27,6 +28,11 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
       - name: Setup JDK 21 (Temurin)
         uses: actions/setup-java@v4
         with:
@@ -36,7 +42,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools'
+          packages: "platform-tools"
 
       - name: Install Android SDK Platform 36 and Build Tools
         run: |
@@ -46,8 +52,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install npm dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install Bun dependencies
+        run: bun install --frozen-lockfile
 
       - name: Verify required Supabase secrets are configured
         env:
@@ -55,7 +61,7 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
           if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
-            echo "::error::Missing required GitHub Actions repository secrets: VITE_SUPABASE_URL and/or VITE_SUPABASE_ANON_KEY. Add them under Repository Settings -> Secrets and variables -> Actions before building the APK."
+            echo "::error::Missing required GitHub Actions repository secrets: VITE_SUPABASE_URL and/or VITE_SUPABASE_ANON_KEY."
             exit 1
           fi
 
@@ -63,10 +69,10 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-        run: npm run build:mobile
+        run: bun run build:mobile
 
       - name: Sync Capacitor Android project
-        run: npx cap sync android
+        run: bunx cap sync android
 
       - name: Verify synced mobile assets and Capacitor plugins
         run: |
